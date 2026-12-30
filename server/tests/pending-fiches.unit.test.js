@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { listPending } = require('../pendingFiches');
+const { listPending, speaksOf } = require('../pendingFiches');
 const { TABLE_SQL } = require('../intakesModel');
 const { testDb, property, reservation, insertRow } = require('../../../tests/testDb');
 
@@ -92,4 +92,12 @@ test('specs/platforms/booking-extranet-intake.md rule 24: arrival within 7 days 
   const [soon, later] = run(db);
   assert.deepEqual([soon.urgent, soon.daysToArrival], [true, 7]);
   assert.deepEqual([later.urgent, later.daysToArrival], [false, 8]);
+});
+
+test('specs/platforms/mail-intake-on-ical-arrival.md rule 8: the plugin speaks of a listed stay and of a dismissed one, not of the others', () => {
+  const db = build([{ sourcePlatformKey: 'booking', platform: 'Booking' }, { sourcePlatformKey: 'booking', platform: 'Booking' }, { sourcePlatformKey: 'airbnb', platform: 'Airbnb' }]);
+  db.prepare('INSERT INTO booking_dismissals (reservationId) VALUES (101)').run();
+  const pending = run(db);
+  assert.deepEqual(pending.map((i) => i.reservationId), [100]);
+  assert.deepEqual([100, 101, 102].map((reservationId) => speaksOf({ db, pending, reservationId })), [true, true, false]);
 });

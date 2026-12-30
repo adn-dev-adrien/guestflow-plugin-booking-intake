@@ -50,4 +50,8 @@ function listPending({ db, hotelIds, today }) {
   });
 }
 
-module.exports = { listPending, extranetUrl, reservationUrl, URGENT_DAYS };
+// specs/platforms/mail-intake-on-ical-arrival.md rule 8 — listed above, or declared « Pas une réservation Booking » by the operator.
+const speaksOf = ({ db, pending, reservationId }) => pending.some((fiche) => fiche.reservationId === reservationId)
+  || Boolean(db.prepare('SELECT 1 FROM booking_dismissals WHERE reservationId = ?').get(reservationId));
+
+module.exports = { listPending, speaksOf, extranetUrl, reservationUrl, URGENT_DAYS };
