@@ -84,6 +84,10 @@ function register(ctx) {
     today: todayIso(),
   });
 
+  // specs/platforms/mail-intake-on-ical-arrival.md rule 8 — a stay these lines list is not listed twice on the home.
+  // Guarded: an SDK that does not have the entry point yet must still load the plugin.
+  if (ctx.staySpokenFor) ctx.staySpokenFor((reservationId) => pending().some((fiche) => fiche.reservationId === reservationId));
+
   // The home's « À traiter » (specs/planning/shell-and-home-day-first.md rule 9): the same list as the cards.
   const listPendingHandler = (req, res) => res.json(pending());
   const { summarizeUrgent, summarizeLater } = require('./attention');
