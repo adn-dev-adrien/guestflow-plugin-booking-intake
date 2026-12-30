@@ -1,7 +1,7 @@
 {
   "id": "booking-intake",
   "name": "Saisie Booking",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Remplit les fiches Booking depuis la page de la réservation, ouverte dans l’extranet.",
   "icon": "bookmark",
   "group": "sales-channels",
@@ -12,7 +12,7 @@
   ],
   "requires": [],
   "guestflow": ">=3.10.0",
-  "sdk": "^2.97.0",
+  "sdk": "^2.100.0",
   "changelog": {
     "1.0.0": [
       "Première version publiée en paquet : un script du navigateur envoie la page de la réservation ouverte dans l’extranet Booking, et la fiche iCal se remplit.",
@@ -145,6 +145,10 @@
       "Le bandeau de la fiche propose « Voir sur Booking », vers la réservation dans l’extranet.",
       "L'alerte de réservation en attente retrouve l'espace entre ses boutons.",
       "Demande le SDK 2.97.0 de GuestFlow."
+    ],
+    "1.8.0": [
+      "Accueil : un séjour listé dans « Réservations Booking à compléter » n’apparaît pas une seconde fois dans « Réservations à compléter ».",
+      "Demande le SDK 2.100.0 de GuestFlow."
     ]
   }
 }

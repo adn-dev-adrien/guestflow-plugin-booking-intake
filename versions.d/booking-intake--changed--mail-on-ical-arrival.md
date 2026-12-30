@@ -1,1 +1,0 @@
-- Accueil : un séjour listé dans « Réservations Booking à compléter » n’apparaît pas une seconde fois dans « Réservations à compléter ».
